@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0b0d14" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>Mascota IA — Gatito & Perrito</title>
+  <title>Mascota IA — Tamagotchi Deluxe</title>
   <style>
     :root {
       --bg: #0b0d14;
-      --card: rgba(22, 25, 36, 0.8);
+      --card: rgba(22, 25, 36, 0.84);
       --border: rgba(255, 255, 255, 0.14);
       --text: #f8fafc;
       --muted: rgba(248, 250, 252, 0.62);
@@ -40,40 +40,40 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 12px;
+      padding: 10px;
     }
 
     .shell {
       width: 100%;
-      max-width: 400px;
+      max-width: 410px;
       background: var(--card);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
       border: 1px solid var(--border);
       border-radius: 30px;
-      padding: 18px;
+      padding: 16px;
       box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.15);
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .pet-id {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       min-width: 0;
     }
 
     .pet-name {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 800;
       letter-spacing: -0.2px;
       white-space: nowrap;
@@ -82,7 +82,7 @@
     }
 
     .mood-pill {
-      font-size: 0.66rem;
+      font-size: 0.64rem;
       font-weight: 700;
       padding: 3px 8px;
       border-radius: 99px;
@@ -90,24 +90,24 @@
       border: 1px solid var(--border);
       color: var(--pet-color);
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
       flex-shrink: 0;
     }
 
     .top-actions {
       display: flex;
-      gap: 6px;
+      gap: 5px;
       flex-shrink: 0;
     }
 
     .icon-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
       border: 1px solid var(--border);
       background: rgba(255, 255, 255, 0.07);
       color: var(--text);
-      font-size: 1rem;
+      font-size: 0.95rem;
       cursor: pointer;
       display: grid;
       place-items: center;
@@ -117,7 +117,7 @@
     .icon-btn:active { transform: scale(0.92); }
     .icon-btn.muted { opacity: 0.5; }
 
-    /* Barra de Evolución / XP */
+    /* Barra de Evolución / XP + Monedas */
     .evo-bar-wrap {
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.08);
@@ -132,9 +132,21 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       font-weight: 700;
       color: var(--text);
+    }
+
+    .evo-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .coin-badge {
+      color: #fde047;
+      font-weight: 800;
+      font-size: 0.72rem;
     }
 
     .evo-xp-text {
@@ -164,7 +176,7 @@
       border-radius: 22px;
       background:
         radial-gradient(circle at 50% 62%, var(--pet-glow), transparent 65%),
-        rgba(8, 10, 16, 0.75);
+        rgba(8, 10, 16, 0.78);
       border: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
       flex-direction: column;
@@ -191,9 +203,7 @@
       transition: opacity 0.5s ease;
     }
 
-    .stage.is-sleeping .night-stars {
-      opacity: 1;
-    }
+    .stage.is-sleeping .night-stars { opacity: 1; }
 
     .star-dot {
       position: absolute;
@@ -214,33 +224,15 @@
       display: grid;
       place-items: center;
       animation: float 3.2s ease-in-out infinite;
-      transition: transform 0.25s ease;
+      transition: transform 0.2s ease;
       z-index: 2;
     }
 
-    .stage:active .pet-wrap {
-      transform: scale(0.94, 1.04);
-    }
-
-    .pet-wrap.sleeping {
-      animation: breathe 4s ease-in-out infinite;
-    }
-
-    .pet-wrap.happy-bounce {
-      animation: bounce 0.45s ease;
-    }
-
-    .pet-wrap.talking {
-      animation: talkBounce 0.35s ease-in-out infinite;
-    }
-
-    .pet-wrap.eating {
-      animation: eatNom 0.32s ease-in-out infinite;
-    }
-
-    .pet-wrap.chasing {
-      animation: chaseJump 0.4s ease;
-    }
+    .stage:active .pet-wrap { transform: scale(0.94, 1.04); }
+    .pet-wrap.sleeping { animation: breathe 4s ease-in-out infinite; }
+    .pet-wrap.happy-bounce { animation: bounce 0.45s ease; }
+    .pet-wrap.talking { animation: talkBounce 0.35s ease-in-out infinite; }
+    .pet-wrap.eating { animation: eatNom 0.32s ease-in-out infinite; }
 
     @keyframes float {
       0%, 100% { transform: translateY(0px); }
@@ -268,27 +260,18 @@
       50% { transform: translateY(2px) scale(1.04, 0.95); }
     }
 
-    @keyframes chaseJump {
-      0% { transform: translate(0, 0) scale(1); }
-      45% { transform: translate(var(--chase-x, 0px), -14px) scale(1.06, 0.94); }
-      100% { transform: translate(0, 0) scale(1); }
-    }
-
     .tail-wag {
       transform-origin: 96px 96px;
       animation: wag 1.2s ease-in-out infinite;
     }
 
-    .sleeping .tail-wag {
-      animation: none;
-    }
+    .sleeping .tail-wag { animation: none; }
 
     @keyframes wag {
       0%, 100% { transform: rotate(-6deg); }
       50% { transform: rotate(12deg); }
     }
 
-    /* Animación de masticar en la boca */
     .mouth-chew {
       transform-origin: 70px 76px;
       animation: chewMouth 0.28s ease-in-out infinite;
@@ -319,32 +302,23 @@
       100% { opacity: 0; transform: translate(-50%, -6px) scale(0.1); }
     }
 
-    /* Pelota / Estambre interactivo para jugar */
-    .toy-ball {
+    /* Popó clásica */
+    .poop-item {
       position: absolute;
-      font-size: 2rem;
+      bottom: 24px;
+      right: 24px;
+      font-size: 1.55rem;
       z-index: 5;
       cursor: pointer;
-      user-select: none;
-      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.5));
-      transition: left 0.42s cubic-bezier(0.34, 1.56, 0.64, 1), top 0.42s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.25s ease;
-      animation: toyPulse 1.1s ease-in-out infinite;
-    }
-
-    .toy-ball:active {
-      transform: scale(1.35) rotate(25deg);
-    }
-
-    @keyframes toyPulse {
-      0%, 100% { transform: scale(1) rotate(0deg); }
-      50% { transform: scale(1.14) rotate(10deg); }
+      animation: float 1.8s ease-in-out infinite;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.5));
     }
 
     .floating-fx {
       position: absolute;
       font-size: 1.35rem;
       pointer-events: none;
-      z-index: 6;
+      z-index: 8;
       animation: riseFade 1.1s ease-out forwards;
     }
 
@@ -372,13 +346,155 @@
 
     .tap-hint {
       position: absolute;
-      bottom: 8px;
+      bottom: 7px;
       font-size: 0.68rem;
       color: var(--muted);
       z-index: 4;
+      text-align: center;
+      padding: 0 10px;
     }
 
-    /* Pantalla amigable de renacimiento / hijo de repuesto */
+    /* Overlay de Minijuego Bandai dentro del escenario */
+    .arcade-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(9, 13, 24, 0.94);
+      z-index: 6;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 10px 14px;
+    }
+
+    .arcade-overlay.active { display: flex; }
+
+    .arcade-hud {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #fde047;
+    }
+
+    .arcade-arena {
+      position: relative;
+      flex: 1;
+      margin: 6px 0;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px dashed rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .arcade-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: 100%;
+      padding: 8px;
+      text-align: center;
+    }
+
+    .arcade-opt {
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid transparent;
+      color: var(--muted);
+    }
+
+    .arcade-opt.selected {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .arcade-player {
+      position: absolute;
+      bottom: 8px;
+      font-size: 2rem;
+      transform: translateX(-50%);
+      transition: left 0.12s ease;
+    }
+
+    .arcade-drop {
+      position: absolute;
+      font-size: 1.45rem;
+      transform: translateX(-50%);
+    }
+
+    .guess-box {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .guess-pet { font-size: 2.8rem; transition: transform 0.2s ease; }
+    .guess-msg { font-size: 0.78rem; font-weight: 700; color: var(--accent); }
+
+    /* Controles clásicos Bandai A / B / C */
+    .bandai-controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 22px;
+      padding: 4px 0 2px;
+    }
+
+    .bandai-btn-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .bandai-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      background: radial-gradient(circle at 35% 30%, #fde047, #eab308);
+      color: #1e293b;
+      font-weight: 900;
+      font-size: 0.95rem;
+      box-shadow: 0 5px 0 #a16207, 0 8px 14px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+
+    .bandai-btn.mid {
+      transform: translateY(5px);
+      background: radial-gradient(circle at 35% 30%, #38bdf8, #0284c7);
+      color: #ffffff;
+      box-shadow: 0 5px 0 #075985, 0 8px 14px rgba(0, 0, 0, 0.45);
+    }
+
+    .bandai-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #a16207;
+    }
+
+    .bandai-btn.mid:active {
+      transform: translateY(9px);
+      box-shadow: 0 1px 0 #075985;
+    }
+
+    .bandai-lbl {
+      font-size: 0.6rem;
+      color: var(--muted);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    /* Pantalla amigable de renacimiento */
     .rebirth-overlay {
       display: none;
       flex-direction: column;
@@ -392,19 +508,8 @@
     }
 
     .rebirth-overlay.show { display: flex; }
-
-    .rebirth-title {
-      font-size: 0.95rem;
-      font-weight: 800;
-      color: #fde68a;
-    }
-
-    .rebirth-msg {
-      font-size: 0.8rem;
-      line-height: 1.4;
-      color: var(--text);
-    }
-
+    .rebirth-title { font-size: 0.95rem; font-weight: 800; color: #fde68a; }
+    .rebirth-msg { font-size: 0.8rem; line-height: 1.4; color: var(--text); }
     .rebirth-btn {
       width: 100%;
       padding: 11px;
@@ -421,20 +526,20 @@
     .stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      gap: 7px;
     }
 
     .stat-box {
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.07);
-      border-radius: 14px;
-      padding: 8px 10px;
+      border-radius: 13px;
+      padding: 7px 9px;
     }
 
     .stat-head {
       display: flex;
       justify-content: space-between;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       color: var(--muted);
       margin-bottom: 5px;
       font-weight: 600;
@@ -453,20 +558,20 @@
       transition: width 0.35s ease, background 0.35s ease;
     }
 
-    /* Botones */
+    /* Botones de acción (4 botones) */
     .actions {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
     }
 
     .act-btn {
-      padding: 10px 6px;
-      border-radius: 15px;
+      padding: 9px 4px;
+      border-radius: 14px;
       border: 1px solid var(--border);
       background: rgba(255, 255, 255, 0.07);
       color: var(--text);
-      font-size: 0.8rem;
+      font-size: 0.72rem;
       font-weight: 600;
       cursor: pointer;
       display: flex;
@@ -474,37 +579,86 @@
       align-items: center;
       gap: 3px;
       touch-action: manipulation;
-      transition: background 0.15s ease, transform 0.12s ease;
     }
 
-    .act-btn span.ico { font-size: 1.2rem; }
+    .act-btn span.ico { font-size: 1.15rem; }
     .act-btn:active { transform: scale(0.95); background: rgba(255, 255, 255, 0.15); }
     .act-btn:disabled { opacity: 0.4; pointer-events: none; }
+
+    /* Tienda de accesorios */
+    .shop-panel {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px;
+      border-radius: 18px;
+      background: rgba(10, 14, 24, 0.96);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+    }
+
+    .shop-panel.open { display: flex; }
+
+    .shop-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #fde047;
+    }
+
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+    }
+
+    .shop-item {
+      padding: 8px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .shop-item.equipped {
+      border-color: var(--green);
+      background: rgba(52, 211, 153, 0.15);
+    }
+
+    .shop-price { font-size: 0.68rem; color: #fde047; }
 
     /* Chat */
     .chat-box {
       background: rgba(8, 10, 16, 0.62);
       border: 1px solid rgba(255, 255, 255, 0.09);
       border-radius: 18px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .chat-log {
-      max-height: 120px;
-      overflow-y: auto;
+      padding: 11px;
       display: flex;
       flex-direction: column;
       gap: 7px;
-      font-size: 0.84rem;
-      line-height: 1.38;
+    }
+
+    .chat-log {
+      max-height: 112px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.82rem;
+      line-height: 1.36;
     }
 
     .msg {
-      padding: 8px 11px;
-      border-radius: 13px;
+      padding: 7px 10px;
+      border-radius: 12px;
       max-width: 90%;
       word-wrap: break-word;
     }
@@ -525,38 +679,36 @@
     .chat-form {
       display: flex;
       gap: 6px;
-      margin-top: 2px;
       align-items: center;
     }
 
     .chat-form input {
       flex: 1;
       min-width: 0;
-      padding: 10px 11px;
+      padding: 9px 10px;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: rgba(255, 255, 255, 0.06);
       color: var(--text);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       outline: none;
     }
 
     .chat-form input:focus { border-color: var(--accent); }
 
     .mic-btn {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: rgba(255, 255, 255, 0.08);
       color: var(--text);
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       cursor: pointer;
       display: grid;
       place-items: center;
       flex-shrink: 0;
       touch-action: manipulation;
-      transition: background 0.2s ease, transform 0.15s ease;
     }
 
     .mic-btn.listening {
@@ -572,8 +724,8 @@
     }
 
     .send-btn {
-      height: 40px;
-      padding: 0 13px;
+      height: 38px;
+      padding: 0 12px;
       border-radius: 12px;
       border: none;
       background: var(--accent);
@@ -582,7 +734,6 @@
       font-size: 0.9rem;
       cursor: pointer;
       flex-shrink: 0;
-      touch-action: manipulation;
     }
 
     .send-btn:disabled, .mic-btn:disabled { opacity: 0.4; pointer-events: none; }
@@ -591,54 +742,47 @@
     .settings {
       display: none;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
       padding: 13px;
       border-radius: 18px;
-      background: rgba(7, 9, 14, 0.94);
+      background: rgba(7, 9, 14, 0.96);
       border: 1px solid var(--border);
     }
 
     .settings.open { display: flex; }
 
     .settings label {
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       color: var(--muted);
       display: block;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .settings input[type="text"],
     .settings input[type="password"],
     .settings select {
       width: 100%;
-      padding: 9px 10px;
+      padding: 8px 10px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: rgba(255, 255, 255, 0.07);
       color: var(--text);
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       outline: none;
     }
 
-    .settings select option {
-      background: #12151e;
-      color: #f8fafc;
-    }
+    .settings select option { background: #12151e; color: #f8fafc; }
 
     .toggle-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 6px 2px;
-      font-size: 0.8rem;
+      padding: 4px 2px;
+      font-size: 0.78rem;
       color: var(--text);
     }
 
-    .toggle-row input {
-      width: 18px;
-      height: 18px;
-      accent-color: var(--green);
-    }
+    .toggle-row input { width: 18px; height: 18px; accent-color: var(--green); }
 
     .save-btn {
       padding: 10px;
@@ -652,7 +796,7 @@
     }
 
     .api-status {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       color: var(--muted);
       text-align: center;
     }
@@ -667,15 +811,19 @@
       </div>
       <div class="top-actions">
         <button type="button" class="icon-btn" id="voiceToggleBtn" title="Activar o silenciar voz">🔊</button>
-        <button type="button" class="icon-btn" id="switchPetBtn" title="Cambiar entre Gatito y Perrito">🐱</button>
-        <button type="button" class="icon-btn" id="settingsBtn" title="Configurar API Gemini">⚙</button>
+        <button type="button" class="icon-btn" id="switchPetBtn" title="Cambiar especie">🐱</button>
+        <button type="button" class="icon-btn" id="shopBtn" title="Tienda de accesorios">🛍️</button>
+        <button type="button" class="icon-btn" id="settingsBtn" title="Configuración IA">⚙</button>
       </div>
     </div>
 
     <div class="evo-bar-wrap">
       <div class="evo-head">
         <span id="stageLabel">🍼 Bebé • Gen 1</span>
-        <span class="evo-xp-text" id="xpLabel">0 / 500 XP</span>
+        <div class="evo-right">
+          <span class="coin-badge" id="coinLabel">🪙 20</span>
+          <span class="evo-xp-text" id="xpLabel">0 / 500 XP</span>
+        </div>
       </div>
       <div class="xp-bg"><div class="xp-fill" id="xpBar" style="width: 0%;"></div></div>
     </div>
@@ -692,6 +840,41 @@
         <svg viewBox="0 0 140 135" width="144" height="138" id="petSvg"></svg>
       </div>
       <div class="tap-hint" id="tapHint">Tócame para acariciarme</div>
+
+      <!-- Pantalla Arcade Bandai -->
+      <div class="arcade-overlay" id="arcadeOverlay">
+        <div class="arcade-hud">
+          <span id="arcadeTitle">🎮 ARCADE TAMAGOTCHI</span>
+          <span id="arcadeScore">Puntos: 0</span>
+        </div>
+        <div class="arcade-arena" id="arcadeArena"></div>
+        <div style="font-size:0.65rem; color:var(--muted); text-align:center;" id="arcadeHint">Usa A (Izq) • B (OK) • C (Der)</div>
+      </div>
+    </div>
+
+    <!-- Botones clásicos Bandai A / B / C -->
+    <div class="bandai-controls">
+      <div class="bandai-btn-wrap">
+        <button type="button" class="bandai-btn" id="btnA">A</button>
+        <span class="bandai-lbl">Izq</span>
+      </div>
+      <div class="bandai-btn-wrap">
+        <button type="button" class="bandai-btn mid" id="btnB">B</button>
+        <span class="bandai-lbl">OK / Jugar</span>
+      </div>
+      <div class="bandai-btn-wrap">
+        <button type="button" class="bandai-btn" id="btnC">C</button>
+        <span class="bandai-lbl">Der / Salir</span>
+      </div>
+    </div>
+
+    <!-- Tienda de Accesorios -->
+    <div class="shop-panel" id="shopPanel">
+      <div class="shop-head">
+        <span>🛍️ Tienda de Accesorios</span>
+        <span id="shopCoins">🪙 20</span>
+      </div>
+      <div class="shop-grid" id="shopGrid"></div>
     </div>
 
     <div class="rebirth-overlay" id="rebirthBox">
@@ -717,7 +900,8 @@
 
     <div class="actions">
       <button type="button" class="act-btn" id="feedBtn"><span class="ico" id="foodIco">🐟</span>Alimentar</button>
-      <button type="button" class="act-btn" id="playBtn"><span class="ico" id="playIco">🧶</span>Jugar</button>
+      <button type="button" class="act-btn" id="playBtn"><span class="ico" id="playIco">🎮</span>Jugar</button>
+      <button type="button" class="act-btn" id="cleanBtn"><span class="ico">🧼</span>Limpiar</button>
       <button type="button" class="act-btn" id="sleepBtn"><span class="ico">💤</span><span id="sleepText">Dormir</span></button>
     </div>
 
@@ -732,26 +916,38 @@
 
     <div class="settings" id="settingsPanel">
       <div>
-        <label for="speciesSelect">Tipo de mascota</label>
+        <label for="speciesSelect">Especie de mascota</label>
         <select id="speciesSelect">
-          <option value="cat">🐱 Gatito</option>
-          <option value="dog">🐶 Perrito</option>
+          <option value="cat">🐱 Gatito (Michi)</option>
+          <option value="dog">🐶 Perrito (Toby)</option>
+          <option value="dino">🦖 Dinosaurio (Rexy)</option>
+          <option value="bunny">🐰 Conejito (Pompón)</option>
+          <option value="spark">⚡ Criatura Mágica (Chispa)</option>
         </select>
       </div>
       <div>
         <label for="nameInput">Nombre de tu mascota</label>
-        <input type="text" id="nameInput" maxlength="16" placeholder="Michi / Toby" />
+        <input type="text" id="nameInput" maxlength="16" placeholder="Michi / Toby / Rexy" />
       </div>
       <div>
-        <label for="apiKeyInput">Gemini API Key (de aistudio.google.com)</label>
-        <input type="password" id="apiKeyInput" placeholder="AIzaSy..." />
-      </div>
-      <div>
-        <label for="modelSelect">Modelo de Gemini</label>
-        <select id="modelSelect">
-          <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Recomendado)</option>
-          <option value="gemini-3.5-flash">gemini-3.5-flash</option>
+        <label for="providerSelect">Proveedor de IA</label>
+        <select id="providerSelect">
+          <option value="gemini">Google Gemini (con respaldo automático)</option>
+          <option value="groq">Groq API (Límite diario muy amplio - Gratis)</option>
         </select>
+      </div>
+      <div id="geminiFields">
+        <label for="apiKeyInput">Gemini API Key (aistudio.google.com)</label>
+        <input type="password" id="apiKeyInput" placeholder="AIzaSy..." />
+        <label for="modelSelect" style="margin-top:6px;">Modelo principal de Gemini</label>
+        <select id="modelSelect">
+          <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Auto-respaldo a Flash)</option>
+          <option value="gemini-3.5-flash">gemini-3.5-flash (Auto-respaldo a Flash-Lite)</option>
+        </select>
+      </div>
+      <div id="groqFields" style="display:none;">
+        <label for="groqKeyInput">Groq API Key (console.groq.com)</label>
+        <input type="password" id="groqKeyInput" placeholder="gsk_..." />
       </div>
       <div class="toggle-row">
         <span>Modo infantil (seguro para niños)</span>
@@ -766,32 +962,50 @@
   <script>
     const STATE_KEY = "pet_ia_state_v2";
     const CFG_KEY = "pet_ia_cfg_v2";
-    const ADULT_LIFE_DAYS = 7; // Días como Adulto antes de completar su ciclo y dejar un hijito
+    const ADULT_LIFE_DAYS = 7;
+
+    const SPECIES = {
+      cat:   { label: "gatito", defaultName: "Michi", icon: "🐱", food: "🐟", foodName: "pescadito", pitch: 1.30, color: "#fb923c", glow: "rgba(251,146,60,0.3)", gesto: "Usa expresiones tiernas de gatito ('¡Miau!', ronroneos)." },
+      dog:   { label: "perrito", defaultName: "Toby", icon: "🐶", food: "🦴", foodName: "huesito", pitch: 1.12, color: "#fbbf24", glow: "rgba(251,191,36,0.3)", gesto: "Usa expresiones alegres de perrito ('¡Guau!', mover la cola)." },
+      dino:  { label: "dinosaurio bebé", defaultName: "Rexy", icon: "🦖", food: "🍃", foodName: "hojita crujiente", pitch: 0.96, color: "#34d399", glow: "rgba(52,211,153,0.3)", gesto: "Usa rugiditos tiernos ('¡Rawr!', '¡Grrr feliz!') y curiosidad prehistórica." },
+      bunny: { label: "conejito", defaultName: "Pompón", icon: "🐰", food: "🥕", foodName: "zanahoria", pitch: 1.38, color: "#f472b6", glow: "rgba(244,114,182,0.3)", gesto: "Usa saltitos tiernos ('¡Boing!', mover la naricita)." },
+      spark: { label: "criatura mágica eléctrica tipo Pokémon", defaultName: "Chispa", icon: "⚡", food: "🍓", foodName: "baya estelar", pitch: 1.24, color: "#facc15", glow: "rgba(250,204,21,0.34)", gesto: "Usa chispitas alegres ('¡Chispa-pi!', '¡Zzzap feliz!') con energía aventurera." }
+    };
+
+    const SPECIES_LIST = Object.keys(SPECIES);
+
+    const SHOP_ITEMS = [
+      { id: "glasses", name: "Lentes Cool", icon: "🕶️", price: 25 },
+      { id: "bow",     name: "Moñito Feliz", icon: "🎀", price: 20 },
+      { id: "hat",     name: "Sombrero Mago", icon: "🎩", price: 40 },
+      { id: "music",   name: "Audífonos", icon: "🎧", price: 35 }
+    ];
 
     function safeGet(key, fallback) {
       try {
         const raw = window.localStorage.getItem(key);
         return raw ? JSON.parse(raw) : fallback;
-      } catch (e) {
-        return fallback;
-      }
+      } catch (e) { return fallback; }
     }
 
     function safeSet(key, val) {
-      try {
-        window.localStorage.setItem(key, JSON.stringify(val));
-      } catch (e) {}
+      try { window.localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
     }
 
     let cfg = safeGet(CFG_KEY, {
       species: "cat",
       name: "Michi",
+      provider: "gemini",
       apiKey: "",
+      groqApiKey: "",
       model: "gemini-3.5-flash-lite",
       voiceOn: true,
       kidsMode: true
     });
 
+    if (!SPECIES[cfg.species]) cfg.species = "cat";
+    if (!cfg.provider) cfg.provider = "gemini";
+    if (!cfg.groqApiKey) cfg.groqApiKey = "";
     if (!cfg.model || cfg.model === "gemini-2.5-flash" || cfg.model === "gemini-2.0-flash") {
       cfg.model = "gemini-3.5-flash-lite";
     }
@@ -809,13 +1023,21 @@
       alive: true,
       adultSince: null,
       lastXpTime: 0,
-      lastTick: Date.now()
+      lastTick: Date.now(),
+      coins: 20,
+      hasPoop: false,
+      unlockedAcc: [],
+      equippedAcc: ""
     });
 
     if (typeof state.xp !== "number") state.xp = 0;
     if (typeof state.generation !== "number") state.generation = 1;
     if (typeof state.alive !== "boolean") state.alive = true;
     if (typeof state.lastXpTime !== "number") state.lastXpTime = 0;
+    if (typeof state.coins !== "number") state.coins = 20;
+    if (typeof state.hasPoop !== "boolean") state.hasPoop = false;
+    if (!Array.isArray(state.unlockedAcc)) state.unlockedAcc = [];
+    if (typeof state.equippedAcc !== "string") state.equippedAcc = "";
     if (state.xp >= 1500 && !state.adultSince) state.adultSince = Date.now();
     safeSet(STATE_KEY, state);
 
@@ -824,21 +1046,46 @@
     let isListening = false;
     let isEating = false;
     let eatTimer = null;
-    let toyHitsLeft = 0;
-    let activeToyEl = null;
+
+    // Estado del Arcade Bandai
+    let arcade = {
+      active: false,
+      mode: "menu", // menu | catch | guess
+      menuIndex: 0,
+      score: 0,
+      playerX: 50,
+      drops: [],
+      loopId: null,
+      round: 0,
+      guessTarget: "left"
+    };
 
     const els = {
       petNameLabel: document.getElementById("petNameLabel"),
       moodPill: document.getElementById("moodPill"),
       voiceToggleBtn: document.getElementById("voiceToggleBtn"),
       switchPetBtn: document.getElementById("switchPetBtn"),
+      shopBtn: document.getElementById("shopBtn"),
+      settingsBtn: document.getElementById("settingsBtn"),
       stageLabel: document.getElementById("stageLabel"),
+      coinLabel: document.getElementById("coinLabel"),
       xpLabel: document.getElementById("xpLabel"),
       xpBar: document.getElementById("xpBar"),
       stage: document.getElementById("stage"),
       petWrap: document.getElementById("petWrap"),
       petSvg: document.getElementById("petSvg"),
       tapHint: document.getElementById("tapHint"),
+      arcadeOverlay: document.getElementById("arcadeOverlay"),
+      arcadeTitle: document.getElementById("arcadeTitle"),
+      arcadeScore: document.getElementById("arcadeScore"),
+      arcadeArena: document.getElementById("arcadeArena"),
+      arcadeHint: document.getElementById("arcadeHint"),
+      btnA: document.getElementById("btnA"),
+      btnB: document.getElementById("btnB"),
+      btnC: document.getElementById("btnC"),
+      shopPanel: document.getElementById("shopPanel"),
+      shopCoins: document.getElementById("shopCoins"),
+      shopGrid: document.getElementById("shopGrid"),
       rebirthBox: document.getElementById("rebirthBox"),
       rebirthTitle: document.getElementById("rebirthTitle"),
       rebirthMsg: document.getElementById("rebirthMsg"),
@@ -851,20 +1098,23 @@
       energyBar: document.getElementById("energyBar"),
       feedBtn: document.getElementById("feedBtn"),
       playBtn: document.getElementById("playBtn"),
+      cleanBtn: document.getElementById("cleanBtn"),
       sleepBtn: document.getElementById("sleepBtn"),
       foodIco: document.getElementById("foodIco"),
-      playIco: document.getElementById("playIco"),
       sleepText: document.getElementById("sleepText"),
       chatLog: document.getElementById("chatLog"),
       chatForm: document.getElementById("chatForm"),
       micBtn: document.getElementById("micBtn"),
       chatInput: document.getElementById("chatInput"),
       sendBtn: document.getElementById("sendBtn"),
-      settingsBtn: document.getElementById("settingsBtn"),
       settingsPanel: document.getElementById("settingsPanel"),
       speciesSelect: document.getElementById("speciesSelect"),
       nameInput: document.getElementById("nameInput"),
+      providerSelect: document.getElementById("providerSelect"),
+      geminiFields: document.getElementById("geminiFields"),
+      groqFields: document.getElementById("groqFields"),
       apiKeyInput: document.getElementById("apiKeyInput"),
+      groqKeyInput: document.getElementById("groqKeyInput"),
       modelSelect: document.getElementById("modelSelect"),
       kidsModeCheck: document.getElementById("kidsModeCheck"),
       saveBtn: document.getElementById("saveBtn"),
@@ -872,34 +1122,25 @@
     };
 
     const clamp = (n) => Math.max(0, Math.min(100, Math.round(n)));
+    const getSp = () => SPECIES[cfg.species] || SPECIES.cat;
 
-    // --- Sistema de Evolución más pausado (500 XP Joven, 1500 XP Adulto) ---
     function getStageInfo(xp) {
-      if (xp >= 1500) {
-        return { key: "adult", name: "Adulto", icon: "👑", nextXp: null, pct: 100 };
-      }
-      if (xp >= 500) {
-        return { key: "teen", name: "Joven", icon: "⭐", nextXp: 1500, pct: Math.min(100, Math.round(((xp - 500) / 1000) * 100)) };
-      }
+      if (xp >= 1500) return { key: "adult", name: "Adulto", icon: "👑", nextXp: null, pct: 100 };
+      if (xp >= 500) return { key: "teen", name: "Joven", icon: "⭐", nextXp: 1500, pct: Math.min(100, Math.round(((xp - 500) / 1000) * 100)) };
       return { key: "baby", name: "Bebé", icon: "🍼", nextXp: 500, pct: Math.min(100, Math.round((xp / 500) * 100)) };
     }
 
     function addXP(amount, ignoreCooldown = false) {
       if (!state.alive) return;
       const now = Date.now();
-      // Pausa de 15 segundos entre puntos de XP para que no evolucione en 1 minuto tocando seguido
-      if (!ignoreCooldown && (now - (state.lastXpTime || 0)) < 15000) {
-        return;
-      }
+      if (!ignoreCooldown && (now - (state.lastXpTime || 0)) < 15000) return;
       state.lastXpTime = now;
 
       const prevStage = getStageInfo(state.xp).key;
       state.xp += amount;
       const nextStage = getStageInfo(state.xp);
 
-      if (nextStage.key === "adult" && !state.adultSince) {
-        state.adultSince = now;
-      }
+      if (nextStage.key === "adult" && !state.adultSince) state.adultSince = now;
       safeSet(STATE_KEY, state);
 
       if (prevStage !== nextStage.key) {
@@ -908,28 +1149,25 @@
         bouncePet();
         const msg = nextStage.key === "teen"
           ? `¡Yuju! ¡Evolucioné a ${nextStage.name}! Ya crecí gracias a tus cuidados ⭐✨`
-          : `¡Guau, increíble! ¡Ya soy un ${nextStage.name} con coronita! Gracias por quererme tanto 👑✨`;
+          : `¡Increíble! ¡Ya soy un ${nextStage.name} con coronita! Gracias por quererme tanto 👑✨`;
         addMessage(msg, "pet", true);
       }
     }
 
-    // --- Voz de la mascota (Text-to-Speech) ---
+    // --- Voz (TTS) ---
     function speak(text) {
       if (!cfg.voiceOn || !("speechSynthesis" in window)) return;
       try {
         window.speechSynthesis.cancel();
-        const clean = text
-          .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, "")
-          .replace(/\*[^*]*\*/g, "")
-          .trim();
+        const clean = text.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, "").replace(/\*[^*]*\*/g, "").trim();
         if (!clean) return;
 
         const utter = new SpeechSynthesisUtterance(clean);
         utter.lang = "es-MX";
         utter.rate = 1.02;
         const stageKey = getStageInfo(state.xp).key;
-        const basePitch = cfg.species === "cat" ? 1.30 : 1.12;
-        utter.pitch = stageKey === "baby" ? basePitch + 0.15 : (stageKey === "adult" ? basePitch - 0.08 : basePitch);
+        const basePitch = getSp().pitch;
+        utter.pitch = stageKey === "baby" ? basePitch + 0.14 : (stageKey === "adult" ? basePitch - 0.08 : basePitch);
 
         const voices = window.speechSynthesis.getVoices();
         const esVoice = voices.find(v => v.lang.startsWith("es-MX")) || voices.find(v => v.lang.startsWith("es"));
@@ -938,12 +1176,11 @@
         utter.onstart = () => els.petWrap.classList.add("talking");
         utter.onend = () => els.petWrap.classList.remove("talking");
         utter.onerror = () => els.petWrap.classList.remove("talking");
-
         window.speechSynthesis.speak(utter);
       } catch (e) {}
     }
 
-    // --- Micrófono (Speech-to-Text nativo) ---
+    // --- Micrófono nativo (SpeechRecognition) ---
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
     let recognition = null;
 
@@ -958,7 +1195,6 @@
         els.micBtn.classList.add("listening");
         els.chatInput.placeholder = "Te escucho... habla ahora";
       };
-
       recognition.onresult = (event) => {
         const transcript = event.results?.[0]?.[0]?.transcript?.trim();
         if (transcript) {
@@ -966,13 +1202,11 @@
           handleUserMessage(transcript);
         }
       };
-
       recognition.onerror = (event) => {
         if (event.error === "not-allowed") {
           addMessage("Necesito permiso para usar el micrófono 🎤. Actívalo en el candadito de arriba.", "pet", false);
         }
       };
-
       recognition.onend = () => {
         isListening = false;
         els.micBtn.classList.remove("listening");
@@ -986,13 +1220,10 @@
         addMessage("Este navegador no soporta micrófono. Prueba abrirme en Chrome 🎤", "pet", false);
         return;
       }
-      if (isListening) {
-        recognition.stop();
-      } else {
+      if (isListening) recognition.stop();
+      else {
         if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-        try {
-          recognition.start();
-        } catch (e) {}
+        try { recognition.start(); } catch (e) {}
       }
     });
 
@@ -1008,19 +1239,18 @@
           state.hunger = clamp(state.hunger - mins * 0.16);
           state.happy = clamp(state.happy - mins * 0.12);
           state.energy = clamp(state.energy - mins * 0.14);
+          // Probabilidad suave de popó clásica
+          if (!state.hasPoop && mins > 10 && Math.random() < 0.25) state.hasPoop = true;
         }
 
-        // 1) Si se queda sin comida y sin ánimo/energía, viaja a la Nube Mágica
         if (state.hunger <= 0 && (state.happy <= 0 || state.energy <= 0)) {
           state.alive = false;
           state.sleeping = false;
         }
 
-        // 2) Ciclo de vida natural: tras 7 días siendo Adulto, completa su ciclo feliz y deja un hijito
         const stageInfo = getStageInfo(state.xp);
         if (stageInfo.key === "adult" && state.adultSince) {
-          const daysAsAdult = (now - state.adultSince) / 86400000;
-          if (daysAsAdult >= ADULT_LIFE_DAYS) {
+          if ((now - state.adultSince) / 86400000 >= ADULT_LIFE_DAYS) {
             state.alive = false;
             state.sleeping = false;
           }
@@ -1032,71 +1262,47 @@
     }
 
     function getMood() {
+      const sp = getSp();
       if (!state.alive) return { key: "nube", label: "En la nube ☁️", color: "#c084fc", glow: "rgba(192,132,252,0.3)" };
       if (isEating) return { key: "comiendo", label: "¡Ñam ñam!", color: "#34d399", glow: "rgba(52,211,153,0.3)" };
-      if (toyHitsLeft > 0) return { key: "feliz", label: "¡Jugando!", color: "#38bdf8", glow: "rgba(56,189,248,0.32)" };
+      if (arcade.active) return { key: "feliz", label: "¡Jugando!", color: "#38bdf8", glow: "rgba(56,189,248,0.32)" };
       if (isThinking) return { key: "pensando", label: "Pensando...", color: "#a78bfa", glow: "rgba(167,139,250,0.3)" };
       if (state.sleeping) return { key: "dormido", label: "En su casita", color: "#818cf8", glow: "rgba(99,102,241,0.28)" };
+      if (state.hasPoop) return { key: "triste", label: "¡Limpiar!", color: "#fb923c", glow: "rgba(251,146,60,0.28)" };
       if (state.hunger < 30) return { key: "hambriento", label: "Con hambre", color: "#fbbf24", glow: "rgba(251,191,36,0.28)" };
       if (state.energy < 25) return { key: "cansado", label: "Cansado", color: "#94a3b8", glow: "rgba(148,163,184,0.24)" };
       if (state.happy < 35) return { key: "triste", label: "Triste", color: "#fb7185", glow: "rgba(251,113,133,0.28)" };
-      return cfg.species === "cat"
-        ? { key: "feliz", label: "Feliz", color: "#fb923c", glow: "rgba(251,146,60,0.3)" }
-        : { key: "feliz", label: "Feliz", color: "#fbbf24", glow: "rgba(251,191,36,0.3)" };
+      return { key: "feliz", label: "Feliz", color: sp.color, glow: sp.glow };
     }
 
     function getEyesAndMouth(moodKey, isDog) {
       const eyes = {
-        feliz: `
-          <circle cx="53" cy="60" r="5" fill="#1e293b"/>
-          <circle cx="54.8" cy="58.2" r="1.8" fill="#ffffff"/>
-          <circle cx="87" cy="60" r="5" fill="#1e293b"/>
-          <circle cx="88.8" cy="58.2" r="1.8" fill="#ffffff"/>
-        `,
-        comiendo: `
-          <path d="M48 61 Q53 55 58 61" stroke="#1e293b" stroke-width="2.8" fill="none" stroke-linecap="round"/>
-          <path d="M82 61 Q87 55 92 61" stroke="#1e293b" stroke-width="2.8" fill="none" stroke-linecap="round"/>
-        `,
-        hambriento: `
-          <circle cx="53" cy="60" r="5.5" fill="#1e293b"/>
-          <circle cx="55" cy="58" r="2" fill="#ffffff"/>
-          <circle cx="87" cy="60" r="5.5" fill="#1e293b"/>
-          <circle cx="89" cy="58" r="2" fill="#ffffff"/>
-        `,
-        cansado: `
-          <line x1="47" y1="60" x2="59" y2="62" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
-          <line x1="93" y1="60" x2="81" y2="62" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
-        `,
-        triste: `
-          <circle cx="53" cy="62" r="4.5" fill="#1e293b"/>
-          <circle cx="87" cy="62" r="4.5" fill="#1e293b"/>
-          <line x1="47" y1="53" x2="57" y2="50" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
-          <line x1="93" y1="53" x2="83" y2="50" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
-        `,
-        dormido: `
-          <path d="M47 61 Q53 66 59 61" stroke="#1e293b" stroke-width="2.8" fill="none" stroke-linecap="round"/>
-          <path d="M81 61 Q87 66 93 61" stroke="#1e293b" stroke-width="2.8" fill="none" stroke-linecap="round"/>
-        `,
-        pensando: `
-          <circle cx="53" cy="58" r="4.8" fill="#1e293b"/>
-          <circle cx="54" cy="56.5" r="1.6" fill="#ffffff"/>
-          <circle cx="87" cy="58" r="4.8" fill="#1e293b"/>
-          <circle cx="88" cy="56.5" r="1.6" fill="#ffffff"/>
-        `
+        feliz: `<circle cx="53" cy="60" r="5" fill="#1e293b"/><circle cx="54.8" cy="58.2" r="1.8" fill="#ffffff"/>
+                <circle cx="87" cy="60" r="5" fill="#1e293b"/><circle cx="88.8" cy="58.2" r="1.8" fill="#ffffff"/>`,
+        comiendo: `<path d="M48 61 Q53 55 58 61" stroke="#1e293b" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+                   <path d="M82 61 Q87 55 92 61" stroke="#1e293b" stroke-width="2.8" fill="none" stroke-linecap="round"/>`,
+        hambriento: `<circle cx="53" cy="60" r="5.5" fill="#1e293b"/><circle cx="55" cy="58" r="2" fill="#ffffff"/>
+                     <circle cx="87" cy="60" r="5.5" fill="#1e293b"/><circle cx="89" cy="58" r="2" fill="#ffffff"/>`,
+        cansado: `<line x1="47" y1="60" x2="59" y2="62" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+                  <line x1="93" y1="60" x2="81" y2="62" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>`,
+        triste: `<circle cx="53" cy="62" r="4.5" fill="#1e293b"/><circle cx="87" cy="62" r="4.5" fill="#1e293b"/>
+                 <line x1="47" y1="53" x2="57" y2="50" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
+                 <line x1="93" y1="53" x2="83" y2="50" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>`,
+        dormido: `<path d="M47 61 Q53 66 59 61" stroke="#1e293b" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+                  <path d="M81 61 Q87 66 93 61" stroke="#1e293b" stroke-width="2.8" fill="none" stroke-linecap="round"/>`,
+        pensando: `<circle cx="53" cy="58" r="4.8" fill="#1e293b"/><circle cx="54" cy="56.5" r="1.6" fill="#ffffff"/>
+                   <circle cx="87" cy="58" r="4.8" fill="#1e293b"/><circle cx="88" cy="56.5" r="1.6" fill="#ffffff"/>`
       };
 
       let mouth = "";
       if (moodKey === "comiendo") {
-        mouth = `<ellipse class="mouth-chew" cx="70" cy="77" rx="7" ry="6" fill="#1e293b"/>
-                 <ellipse class="mouth-chew" cx="70" cy="79" rx="4" ry="2.8" fill="#fb7185"/>`;
+        mouth = `<ellipse class="mouth-chew" cx="70" cy="77" rx="7" ry="6" fill="#1e293b"/><ellipse class="mouth-chew" cx="70" cy="79" rx="4" ry="2.8" fill="#fb7185"/>`;
       } else if (moodKey === "feliz") {
         mouth = isDog
-          ? `<path d="M62 74 Q70 81 78 74" stroke="#1e293b" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-             <path d="M67 77 Q70 86 73 77 Z" fill="#fb7185"/>`
+          ? `<path d="M62 74 Q70 81 78 74" stroke="#1e293b" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M67 77 Q70 86 73 77 Z" fill="#fb7185"/>`
           : `<path d="M61 73 Q65.5 78 70 73 Q74.5 78 79 73" stroke="#1e293b" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
       } else if (moodKey === "hambriento") {
-        mouth = `<ellipse cx="70" cy="77" rx="5.5" ry="6.5" fill="#1e293b"/>
-                 <path d="M66 80 Q70 83 74 80" stroke="#fb7185" stroke-width="2.2" fill="none"/>`;
+        mouth = `<ellipse cx="70" cy="77" rx="5.5" ry="6.5" fill="#1e293b"/><path d="M66 80 Q70 83 74 80" stroke="#fb7185" stroke-width="2.2" fill="none"/>`;
       } else if (moodKey === "triste") {
         mouth = `<path d="M63 79 Q70 73 77 79" stroke="#1e293b" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
       } else if (moodKey === "dormido") {
@@ -1104,131 +1310,132 @@
       } else {
         mouth = `<line x1="65" y1="76" x2="75" y2="76" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round"/>`;
       }
-
       return (eyes[moodKey] || eyes.feliz) + mouth;
+    }
+
+    function getEquippedAccessorySVG() {
+      if (state.sleeping) return "";
+      switch (state.equippedAcc) {
+        case "glasses":
+          return `<rect x="42" y="53" width="22" height="13" rx="4" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+                  <rect x="76" y="53" width="22" height="13" rx="4" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+                  <line x1="64" y1="59" x2="76" y2="59" stroke="#38bdf8" stroke-width="2.2"/>`;
+        case "bow":
+          return `<polygon points="56,31 70,38 56,44" fill="#f43f5e"/>
+                  <polygon points="84,31 70,38 84,44" fill="#f43f5e"/>
+                  <circle cx="70" cy="38" r="4" fill="#fda4af"/>`;
+        case "hat":
+          return `<ellipse cx="70" cy="32" rx="28" ry="6" fill="#4f46e5"/>
+                  <polygon points="50,32 70,4 90,32" fill="#6366f1"/>
+                  <text x="64" y="25" font-size="10">⭐</text>`;
+        case "music":
+          return `<path d="M32 62 C32 22, 108 22, 108 62" stroke="#38bdf8" stroke-width="4.5" fill="none"/>
+                  <rect x="25" y="53" width="10" height="20" rx="4" fill="#0284c7"/>
+                  <rect x="105" y="53" width="10" height="20" rx="4" fill="#0284c7"/>`;
+        default:
+          return "";
+      }
     }
 
     function drawPetSVG(species, moodKey, stageKey) {
       if (!state.alive) {
         els.petSvg.innerHTML = `
-          <defs>
-            <radialGradient id="eggGlow" cx="40%" cy="30%" r="70%">
-              <stop offset="0%" stop-color="#fef9c3"/>
-              <stop offset="65%" stop-color="#e9d5ff"/>
-              <stop offset="100%" stop-color="#a855f7"/>
-            </radialGradient>
-          </defs>
+          <defs><radialGradient id="eggGlow" cx="40%" cy="30%" r="70%"><stop offset="0%" stop-color="#fef9c3"/><stop offset="65%" stop-color="#e9d5ff"/><stop offset="100%" stop-color="#a855f7"/></radialGradient></defs>
           <ellipse cx="70" cy="112" rx="44" ry="14" fill="#f8fafc" opacity="0.22"/>
-          <ellipse cx="48" cy="108" rx="18" ry="12" fill="#f8fafc" opacity="0.25"/>
-          <ellipse cx="92" cy="108" rx="18" ry="12" fill="#f8fafc" opacity="0.25"/>
           <ellipse cx="70" cy="72" rx="28" ry="36" fill="url(#eggGlow)"/>
           <circle cx="58" cy="60" r="5" fill="#fde047" opacity="0.85"/>
           <circle cx="80" cy="76" r="6" fill="#38bdf8" opacity="0.75"/>
-          <circle cx="66" cy="86" r="4" fill="#f472b6" opacity="0.8"/>
-          <text x="61" y="30" font-size="18">✨</text>
-        `;
+          <text x="61" y="30" font-size="18">✨</text>`;
         return;
       }
 
-      // Si está dormido, dibujamos su casita acogedora con la mascota acurrucada adentro
       const houseBack = state.sleeping ? `
         <rect x="16" y="48" width="108" height="78" rx="8" fill="#7c2d12" stroke="#431407" stroke-width="2.5"/>
         <path d="M40 126 L40 72 Q70 46 100 72 L100 126 Z" fill="#0f172a"/>
         <polygon points="6,54 70,8 134,54" fill="#ef4444" stroke="#991b1b" stroke-width="3" stroke-linejoin="round"/>
-        <polygon points="18,52 70,15 122,52" fill="#dc2626"/>
-        <circle cx="70" cy="36" r="6.5" fill="#fef08a" stroke="#b45309" stroke-width="2"/>
-      ` : "";
+        <circle cx="70" cy="36" r="6.5" fill="#fef08a" stroke="#b45309" stroke-width="2"/>` : "";
 
       const houseFront = state.sleeping ? `
         <ellipse cx="70" cy="123" rx="29" ry="7" fill="#38bdf8" opacity="0.75"/>
-        <path d="M42 123 Q70 115 98 123" stroke="#bae6fd" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-      ` : "";
+        <path d="M42 123 Q70 115 98 123" stroke="#bae6fd" stroke-width="2.5" fill="none" stroke-linecap="round"/>` : "";
 
-      const stageAccessory = (!isEating && stageKey === "adult")
-        ? `<polygon points="54,28 58,14 66,22 70,11 74,22 82,14 86,28" fill="#fbbf24" stroke="#f59e0b" stroke-width="2" stroke-linejoin="round"/>
-           <circle cx="70" cy="21" r="2.2" fill="#fb7185"/>`
-        : ((!isEating && !state.sleeping && stageKey === "baby")
-          ? `<circle cx="70" cy="81" r="5.5" fill="#38bdf8" opacity="0.9"/>
-             <circle cx="70" cy="81" r="2.5" fill="#e0f2fe"/>`
-          : "");
+      const stageAccessory = (!isEating && stageKey === "adult" && !state.equippedAcc)
+        ? `<polygon points="54,28 58,14 66,22 70,11 74,22 82,14 86,28" fill="#fbbf24" stroke="#f59e0b" stroke-width="2" stroke-linejoin="round"/>`
+        : ((!isEating && !state.sleeping && stageKey === "baby") ? `<circle cx="70" cy="81" r="5" fill="#38bdf8" opacity="0.9"/>` : "");
 
-      let innerScale = stageKey === "baby"
-        ? "translate(14, 18) scale(0.8)"
-        : (stageKey === "adult" ? "translate(-3, -2) scale(1.04)" : "");
+      let innerScale = stageKey === "baby" ? "translate(14, 18) scale(0.8)" : (stageKey === "adult" ? "translate(-3, -2) scale(1.04)" : "");
+      if (state.sleeping) innerScale = "translate(23, 44) scale(0.67)";
 
-      if (state.sleeping) {
-        innerScale = "translate(23, 44) scale(0.67)";
-      }
-
+      let bodySVG = "";
       if (species === "dog") {
-        els.petSvg.innerHTML = `
-          <defs>
-            <radialGradient id="dogFur" cx="40%" cy="30%" r="70%">
-              <stop offset="0%" stop-color="#fde68a"/>
-              <stop offset="65%" stop-color="#f59e0b"/>
-              <stop offset="100%" stop-color="#b45309"/>
-            </radialGradient>
-          </defs>
-          ${houseBack}
-          <g transform="${innerScale}">
-            ${state.sleeping ? "" : '<ellipse cx="70" cy="122" rx="38" ry="7" fill="rgba(0,0,0,0.45)"/>'}
-            <path class="tail-wag" d="M98 98 Q122 86 116 68" stroke="#d97706" stroke-width="9" fill="none" stroke-linecap="round"/>
-            <ellipse cx="70" cy="96" rx="33" ry="25" fill="url(#dogFur)"/>
-            <ellipse cx="70" cy="100" rx="18" ry="15" fill="#fef3c7" opacity="0.85"/>
-            <ellipse cx="52" cy="116" rx="10" ry="7" fill="#fef3c7"/>
-            <ellipse cx="88" cy="116" rx="10" ry="7" fill="#fef3c7"/>
-            <ellipse cx="30" cy="66" rx="12" ry="24" transform="rotate(14 30 66)" fill="#92400e"/>
-            <ellipse cx="110" cy="66" rx="12" ry="24" transform="rotate(-14 110 66)" fill="#92400e"/>
-            <ellipse cx="70" cy="60" rx="38" ry="33" fill="url(#dogFur)"/>
-            <ellipse cx="87" cy="59" rx="12" ry="11" fill="#92400e" opacity="0.38"/>
-            <ellipse cx="70" cy="72" rx="16" ry="12" fill="#fef3c7"/>
-            <ellipse cx="70" cy="67" rx="6.5" ry="4.5" fill="#1e293b"/>
-            <ellipse cx="68.5" cy="65.8" rx="2" ry="1" fill="#ffffff" opacity="0.5"/>
-            <ellipse cx="43" cy="69" rx="5.5" ry="3.2" fill="#f472b6" opacity="0.5"/>
-            <ellipse cx="97" cy="69" rx="5.5" ry="3.2" fill="#f472b6" opacity="0.5"/>
-            ${getEyesAndMouth(moodKey, true)}
-            ${stageAccessory}
-          </g>
-          ${houseFront}
-        `;
+        bodySVG = `
+          <defs><radialGradient id="pFur" cx="40%" cy="30%" r="70%"><stop offset="0%" stop-color="#fde68a"/><stop offset="65%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/></radialGradient></defs>
+          <path class="tail-wag" d="M98 98 Q122 86 116 68" stroke="#d97706" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <ellipse cx="70" cy="96" rx="33" ry="25" fill="url(#pFur)"/>
+          <ellipse cx="70" cy="100" rx="18" ry="15" fill="#fef3c7" opacity="0.85"/>
+          <ellipse cx="30" cy="66" rx="12" ry="24" transform="rotate(14 30 66)" fill="#92400e"/>
+          <ellipse cx="110" cy="66" rx="12" ry="24" transform="rotate(-14 110 66)" fill="#92400e"/>
+          <ellipse cx="70" cy="60" rx="38" ry="33" fill="url(#pFur)"/>
+          <ellipse cx="70" cy="72" rx="16" ry="12" fill="#fef3c7"/>
+          <ellipse cx="70" cy="67" rx="6.5" ry="4.5" fill="#1e293b"/>
+          ${getEyesAndMouth(moodKey, true)}`;
+      } else if (species === "dino") {
+        bodySVG = `
+          <defs><radialGradient id="pFur" cx="40%" cy="30%" r="70%"><stop offset="0%" stop-color="#86efac"/><stop offset="65%" stop-color="#22c55e"/><stop offset="100%" stop-color="#15803d"/></radialGradient></defs>
+          <polygon points="58,28 65,16 72,27" fill="#fbbf24"/>
+          <polygon points="72,27 79,17 85,29" fill="#fbbf24"/>
+          <path class="tail-wag" d="M96 102 Q128 98 124 78" stroke="#16a34a" stroke-width="12" fill="none" stroke-linecap="round"/>
+          <ellipse cx="70" cy="96" rx="33" ry="26" fill="url(#pFur)"/>
+          <ellipse cx="70" cy="100" rx="19" ry="16" fill="#fef08a" opacity="0.9"/>
+          <ellipse cx="70" cy="60" rx="37" ry="32" fill="url(#pFur)"/>
+          <circle cx="44" cy="69" r="5" fill="#f472b6" opacity="0.45"/>
+          <circle cx="96" cy="69" r="5" fill="#f472b6" opacity="0.45"/>
+          ${getEyesAndMouth(moodKey, true)}`;
+      } else if (species === "bunny") {
+        bodySVG = `
+          <defs><radialGradient id="pFur" cx="40%" cy="30%" r="70%"><stop offset="0%" stop-color="#ffffff"/><stop offset="65%" stop-color="#fce7f3"/><stop offset="100%" stop-color="#f9a8d4"/></radialGradient></defs>
+          <ellipse cx="50" cy="24" rx="9" ry="24" transform="rotate(-10 50 24)" fill="#fce7f3" stroke="#f9a8d4" stroke-width="2"/>
+          <ellipse cx="50" cy="25" rx="4.5" ry="16" transform="rotate(-10 50 25)" fill="#fda4af"/>
+          <ellipse cx="90" cy="24" rx="9" ry="24" transform="rotate(10 90 24)" fill="#fce7f3" stroke="#f9a8d4" stroke-width="2"/>
+          <ellipse cx="90" cy="25" rx="4.5" ry="16" transform="rotate(10 90 25)" fill="#fda4af"/>
+          <ellipse cx="70" cy="96" rx="31" ry="24" fill="url(#pFur)"/>
+          <ellipse cx="70" cy="62" rx="36" ry="30" fill="url(#pFur)"/>
+          <polygon points="66,68 74,68 70,72" fill="#f43f5e"/>
+          <circle cx="44" cy="70" r="5.5" fill="#f472b6" opacity="0.5"/>
+          <circle cx="96" cy="70" r="5.5" fill="#f472b6" opacity="0.5"/>
+          ${getEyesAndMouth(moodKey, false)}`;
+      } else if (species === "spark") {
+        bodySVG = `
+          <defs><radialGradient id="pFur" cx="40%" cy="30%" r="70%"><stop offset="0%" stop-color="#fef08a"/><stop offset="65%" stop-color="#facc15"/><stop offset="100%" stop-color="#ca8a04"/></radialGradient></defs>
+          <polyline class="tail-wag" points="95,98 112,86 106,76 125,60" fill="none" stroke="#eab308" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+          <polygon points="36,48 32,12 58,34" fill="#facc15"/>
+          <polygon points="33,22 32,12 42,20" fill="#1e293b"/>
+          <polygon points="104,48 108,12 82,34" fill="#facc15"/>
+          <polygon points="107,22 108,12 98,20" fill="#1e293b"/>
+          <ellipse cx="70" cy="96" rx="31" ry="24" fill="url(#pFur)"/>
+          <ellipse cx="70" cy="61" rx="36" ry="30" fill="url(#pFur)"/>
+          <circle cx="42" cy="70" r="6.5" fill="#ef4444" opacity="0.85"/>
+          <circle cx="98" cy="70" r="6.5" fill="#ef4444" opacity="0.85"/>
+          <polygon points="67,66 73,66 70,69" fill="#1e293b"/>
+          ${getEyesAndMouth(moodKey, false)}`;
       } else {
-        els.petSvg.innerHTML = `
-          <defs>
-            <radialGradient id="catFur" cx="40%" cy="30%" r="70%">
-              <stop offset="0%" stop-color="#fed7aa"/>
-              <stop offset="60%" stop-color="#fb923c"/>
-              <stop offset="100%" stop-color="#c2410c"/>
-            </radialGradient>
-          </defs>
-          ${houseBack}
-          <g transform="${innerScale}">
-            ${state.sleeping ? "" : '<ellipse cx="70" cy="122" rx="36" ry="7" fill="rgba(0,0,0,0.45)"/>'}
-            <path class="tail-wag" d="M97 102 Q125 96 120 70 Q117 60 109 64" stroke="#ea580c" stroke-width="8" fill="none" stroke-linecap="round"/>
-            <ellipse cx="70" cy="96" rx="31" ry="24" fill="url(#catFur)"/>
-            <ellipse cx="70" cy="100" rx="17" ry="15" fill="#fff7ed" opacity="0.88"/>
-            <ellipse cx="54" cy="116" rx="9.5" ry="6.5" fill="#fff7ed"/>
-            <ellipse cx="86" cy="116" rx="9.5" ry="6.5" fill="#fff7ed"/>
-            <polygon points="36,48 42,18 62,36" fill="#ea580c" stroke="#ea580c" stroke-width="4" stroke-linejoin="round"/>
-            <polygon points="41,44 45,25 57,37" fill="#fda4af"/>
-            <polygon points="104,48 98,18 78,36" fill="#ea580c" stroke="#ea580c" stroke-width="4" stroke-linejoin="round"/>
-            <polygon points="99,44 95,25 83,37" fill="#fda4af"/>
-            <ellipse cx="70" cy="60" rx="37" ry="31" fill="url(#catFur)"/>
-            <line x1="70" y1="31" x2="70" y2="41" stroke="#9a3412" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
-            <line x1="62" y1="33" x2="64" y2="41" stroke="#9a3412" stroke-width="2.5" stroke-linecap="round" opacity="0.45"/>
-            <line x1="78" y1="33" x2="76" y2="41" stroke="#9a3412" stroke-width="2.5" stroke-linecap="round" opacity="0.45"/>
-            <line x1="22" y1="63" x2="39" y2="65" stroke="#fff7ed" stroke-width="1.8" stroke-linecap="round" opacity="0.75"/>
-            <line x1="24" y1="71" x2="39" y2="70" stroke="#fff7ed" stroke-width="1.8" stroke-linecap="round" opacity="0.75"/>
-            <line x1="118" y1="63" x2="101" y2="65" stroke="#fff7ed" stroke-width="1.8" stroke-linecap="round" opacity="0.75"/>
-            <line x1="116" y1="71" x2="101" y2="70" stroke="#fff7ed" stroke-width="1.8" stroke-linecap="round" opacity="0.75"/>
-            <polygon points="66,67 74,67 70,71.5" fill="#fb7185"/>
-            <ellipse cx="44" cy="69" rx="5.5" ry="3.2" fill="#f472b6" opacity="0.55"/>
-            <ellipse cx="96" cy="69" rx="5.5" ry="3.2" fill="#f472b6" opacity="0.55"/>
-            ${getEyesAndMouth(moodKey, false)}
-            ${stageAccessory}
-          </g>
-          ${houseFront}
-        `;
+        bodySVG = `
+          <defs><radialGradient id="pFur" cx="40%" cy="30%" r="70%"><stop offset="0%" stop-color="#fed7aa"/><stop offset="60%" stop-color="#fb923c"/><stop offset="100%" stop-color="#c2410c"/></radialGradient></defs>
+          <path class="tail-wag" d="M97 102 Q125 96 120 70 Q117 60 109 64" stroke="#ea580c" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <ellipse cx="70" cy="96" rx="31" ry="24" fill="url(#pFur)"/>
+          <ellipse cx="70" cy="100" rx="17" ry="15" fill="#fff7ed" opacity="0.88"/>
+          <polygon points="36,48 42,18 62,36" fill="#ea580c" stroke="#ea580c" stroke-width="4" stroke-linejoin="round"/>
+          <polygon points="41,44 45,25 57,37" fill="#fda4af"/>
+          <polygon points="104,48 98,18 78,36" fill="#ea580c" stroke="#ea580c" stroke-width="4" stroke-linejoin="round"/>
+          <polygon points="99,44 95,25 83,37" fill="#fda4af"/>
+          <ellipse cx="70" cy="60" rx="37" ry="31" fill="url(#pFur)"/>
+          <polygon points="66,67 74,67 70,71.5" fill="#fb7185"/>
+          <ellipse cx="44" cy="69" rx="5.5" ry="3.2" fill="#f472b6" opacity="0.55"/>
+          <ellipse cx="96" cy="69" rx="5.5" ry="3.2" fill="#f472b6" opacity="0.55"/>
+          ${getEyesAndMouth(moodKey, false)}`;
       }
+
+      els.petSvg.innerHTML = `${houseBack}<g transform="${innerScale}">${bodySVG}${stageAccessory}${getEquippedAccessorySVG()}</g>${houseFront}`;
     }
 
     function barColor(val) {
@@ -1247,95 +1454,209 @@
       setTimeout(() => el.remove(), 1100);
     }
 
-    function spawnFoodTreat() {
-      const el = document.createElement("div");
-      el.className = "food-treat";
-      el.textContent = cfg.species === "dog" ? "🦴" : "🐟";
-      els.stage.appendChild(el);
-      setTimeout(() => el.remove(), 1650);
-    }
-
     function bouncePet() {
       els.petWrap.classList.remove("happy-bounce");
       void els.petWrap.offsetWidth;
       els.petWrap.classList.add("happy-bounce");
     }
 
-    // --- Minijuego interactivo de pelota / estambre ---
-    function removeToy() {
-      if (activeToyEl) {
-        activeToyEl.remove();
-        activeToyEl = null;
+    // --- Sistema Arcade Bandai (Controles A / B / C) ---
+    function openArcade() {
+      if (!state.alive || state.sleeping) {
+        addMessage("Despiértame primero para jugar en el Arcade 🎮", "pet", true);
+        return;
       }
-      toyHitsLeft = 0;
-    }
-
-    function startToyGame() {
-      removeToy();
-      toyHitsLeft = 3;
-
-      const toy = document.createElement("div");
-      toy.className = "toy-ball";
-      toy.textContent = cfg.species === "dog" ? "🎾" : "🧶";
-      toy.style.left = "16%";
-      toy.style.top = "26%";
-
-      toy.addEventListener("click", (e) => {
-        e.stopPropagation();
-        if (!state.alive || state.sleeping) {
-          removeToy();
-          return;
-        }
-
-        toyHitsLeft -= 1;
-        spawnFX("✨");
-
-        // La mascota brinca hacia el lado de la pelota
-        const currentLeft = parseFloat(toy.style.left) || 50;
-        els.petWrap.style.setProperty("--chase-x", currentLeft < 50 ? "-18px" : "18px");
-        els.petWrap.classList.remove("chasing");
-        void els.petWrap.offsetWidth;
-        els.petWrap.classList.add("chasing");
-
-        if (toyHitsLeft > 0) {
-          const nextLeft = currentLeft < 50 ? (68 + Math.random() * 14) : (12 + Math.random() * 14);
-          const nextTop = 20 + Math.random() * 44;
-          toy.style.left = `${nextLeft}%`;
-          toy.style.top = `${nextTop}%`;
-          els.tapHint.textContent = `¡Atrapa el juguete! Faltan ${toyHitsLeft}`;
-        } else {
-          removeToy();
-          state.happy = clamp(state.happy + 22);
-          state.energy = clamp(state.energy - 14);
-          state.hunger = clamp(state.hunger - 8);
-          state.lastTick = Date.now();
-          safeSet(STATE_KEY, state);
-          spawnFX("🎉");
-          bouncePet();
-          addXP(20, true);
-          render();
-          addMessage(cfg.species === "dog" ? "¡Guau! ¡Atrapamos la pelota juntos! Qué divertido 🎾✨" : "¡Miau! ¡Atrapamos el estambre! Eres el mejor 🧶✨", "pet", true);
-        }
-      });
-
-      activeToyEl = toy;
-      els.stage.appendChild(toy);
+      if (state.energy < 15) {
+        addMessage("Estoy muy cansado para jugar... necesito dormir un poco 😴", "pet", true);
+        return;
+      }
+      arcade.active = true;
+      arcade.mode = "menu";
+      arcade.menuIndex = 0;
+      arcade.score = 0;
+      els.arcadeOverlay.classList.add("active");
+      renderArcadeMenu();
       render();
     }
 
+    function closeArcade(reward = false) {
+      clearInterval(arcade.loopId);
+      arcade.loopId = null;
+      arcade.active = false;
+      els.arcadeOverlay.classList.remove("active");
+      if (reward && arcade.score > 0) {
+        const earnedCoins = Math.max(5, arcade.score * 4);
+        state.coins += earnedCoins;
+        state.happy = clamp(state.happy + 18);
+        state.energy = clamp(state.energy - 12);
+        state.hunger = clamp(state.hunger - 6);
+        safeSet(STATE_KEY, state);
+        addXP(20, true);
+        spawnFX("🪙");
+        addMessage(`¡Genial! Hicimos ${arcade.score} puntos y ganamos ${earnedCoins} monedas 🪙✨`, "pet", true);
+      }
+      render();
+    }
+
+    function renderArcadeMenu() {
+      els.arcadeTitle.textContent = "🎮 ELIGE UN JUEGO";
+      els.arcadeScore.textContent = `🪙 ${state.coins}`;
+      els.arcadeHint.textContent = "A/C: Elegir • B: Jugar • C (en juego): Salir";
+      els.arcadeArena.innerHTML = `
+        <div class="arcade-menu">
+          <div class="arcade-opt ${arcade.menuIndex === 0 ? "selected" : ""}">⭐ Atrapa Estrellas (A / C)</div>
+          <div class="arcade-opt ${arcade.menuIndex === 1 ? "selected" : ""}">👈👉 Adivina el Lado (Bandai)</div>
+          <div class="arcade-opt ${arcade.menuIndex === 2 ? "selected" : ""}">🚪 Salir del Arcade</div>
+        </div>`;
+    }
+
+    function startCatchGame() {
+      arcade.mode = "catch";
+      arcade.score = 0;
+      arcade.playerX = 50;
+      arcade.drops = [];
+      let ticks = 0;
+      els.arcadeTitle.textContent = "⭐ ATRAPA ESTRELLAS";
+      els.arcadeHint.textContent = "A: Izquierda • C: Derecha • B: Terminar";
+
+      clearInterval(arcade.loopId);
+      arcade.loopId = setInterval(() => {
+        ticks++;
+        if (ticks % 12 === 0) {
+          arcade.drops.push({ x: 15 + Math.random() * 70, y: 0, icon: Math.random() < 0.75 ? "⭐" : getSp().food });
+        }
+        arcade.drops.forEach(d => d.y += 7);
+        arcade.drops = arcade.drops.filter(d => {
+          if (d.y >= 75 && Math.abs(d.x - arcade.playerX) < 18) {
+            arcade.score++;
+            return false;
+          }
+          return d.y < 100;
+        });
+
+        els.arcadeScore.textContent = `Puntos: ${arcade.score}/8`;
+        els.arcadeArena.innerHTML =
+          arcade.drops.map(d => `<div class="arcade-drop" style="left:${d.x}%; top:${d.y}%;">${d.icon}</div>`).join("") +
+          `<div class="arcade-player" style="left:${arcade.playerX}%;">${getSp().icon}</div>`;
+
+        if (arcade.score >= 8) closeArcade(true);
+      }, 120);
+    }
+
+    function startGuessGame() {
+      arcade.mode = "guess";
+      arcade.score = 0;
+      arcade.round = 1;
+      nextGuessRound("¿Hacia qué lado voltearé? Pulsa A (Izq) o C (Der)");
+    }
+
+    function nextGuessRound(msg) {
+      arcade.guessTarget = Math.random() < 0.5 ? "left" : "right";
+      els.arcadeTitle.textContent = `👈👉 RONDA ${arcade.round}/4`;
+      els.arcadeScore.textContent = `Aciertos: ${arcade.score}`;
+      els.arcadeHint.textContent = "A: Izquierda • C: Derecha • B: Salir";
+      els.arcadeArena.innerHTML = `
+        <div class="guess-box">
+          <div class="guess-pet" id="guessPet">${getSp().icon}</div>
+          <div class="guess-msg">${msg}</div>
+        </div>`;
+    }
+
+    function handleGuess(choice) {
+      const win = choice === arcade.guessTarget;
+      if (win) arcade.score++;
+      const dirText = arcade.guessTarget === "left" ? "⬅️ Izquierda" : "➡️ Derecha";
+      const petEl = document.getElementById("guessPet");
+      if (petEl) petEl.style.transform = arcade.guessTarget === "left" ? "scaleX(1) translateX(-18px)" : "scaleX(-1) translateX(18px)";
+
+      setTimeout(() => {
+        if (arcade.round >= 4) closeArcade(true);
+        else {
+          arcade.round++;
+          nextGuessRound(win ? `¡Acertaste! Era ${dirText} 🎉` : `¡Casi! Era ${dirText} 😄`);
+        }
+      }, 550);
+    }
+
+    // Eventos botones Bandai A / B / C
+    els.btnA.addEventListener("click", () => {
+      if (!arcade.active) { bouncePet(); spawnFX("💖"); return; }
+      if (arcade.mode === "menu") { arcade.menuIndex = (arcade.menuIndex + 2) % 3; renderArcadeMenu(); }
+      else if (arcade.mode === "catch") { arcade.playerX = Math.max(12, arcade.playerX - 16); }
+      else if (arcade.mode === "guess") { handleGuess("left"); }
+    });
+
+    els.btnB.addEventListener("click", () => {
+      if (!arcade.active) { openArcade(); return; }
+      if (arcade.mode === "menu") {
+        if (arcade.menuIndex === 0) startCatchGame();
+        else if (arcade.menuIndex === 1) startGuessGame();
+        else closeArcade(false);
+      } else {
+        closeArcade(arcade.score > 0);
+      }
+    });
+
+    els.btnC.addEventListener("click", () => {
+      if (!arcade.active) { els.shopPanel.classList.toggle("open"); renderShop(); return; }
+      if (arcade.mode === "menu") { arcade.menuIndex = (arcade.menuIndex + 1) % 3; renderArcadeMenu(); }
+      else if (arcade.mode === "catch") { arcade.playerX = Math.min(88, arcade.playerX + 16); }
+      else if (arcade.mode === "guess") { handleGuess("right"); }
+    });
+
+    // --- Tienda de Accesorios ---
+    function renderShop() {
+      els.shopCoins.textContent = `🪙 ${state.coins}`;
+      els.shopGrid.innerHTML = SHOP_ITEMS.map(item => {
+        const owned = state.unlockedAcc.includes(item.id);
+        const equipped = state.equippedAcc === item.id;
+        return `
+          <button type="button" class="shop-item ${equipped ? "equipped" : ""}" data-id="${item.id}">
+            <span style="font-size:1.35rem;">${item.icon}</span>
+            <span>${item.name}</span>
+            <span class="shop-price">${equipped ? "Puesto ✔" : (owned ? "Equipar" : `🪙 ${item.price}`)}</span>
+          </button>`;
+      }).join("");
+
+      els.shopGrid.querySelectorAll(".shop-item").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const item = SHOP_ITEMS.find(i => i.id === btn.dataset.id);
+          if (!item) return;
+          const owned = state.unlockedAcc.includes(item.id);
+          if (!owned) {
+            if (state.coins < item.price) {
+              addMessage(`Necesitas ${item.price} monedas 🪙 para comprar ${item.name}. ¡Juega en el Arcade!`, "pet", false);
+              return;
+            }
+            state.coins -= item.price;
+            state.unlockedAcc.push(item.id);
+            state.equippedAcc = item.id;
+            spawnFX("🎉");
+            addMessage(`¡Me encanta mi nuevo ${item.name} ${item.icon}! ✨`, "pet", true);
+          } else {
+            state.equippedAcc = state.equippedAcc === item.id ? "" : item.id;
+          }
+          safeSet(STATE_KEY, state);
+          renderShop();
+          render();
+        });
+      });
+    }
+
+    // --- Render principal ---
     function render() {
       const mood = getMood();
       const stageInfo = getStageInfo(state.xp);
-      const isDog = cfg.species === "dog";
+      const sp = getSp();
 
-      els.petNameLabel.textContent = cfg.name || (isDog ? "Toby" : "Michi");
+      els.petNameLabel.textContent = cfg.name || sp.defaultName;
       els.moodPill.textContent = mood.label;
       els.moodPill.style.color = mood.color;
-      els.switchPetBtn.textContent = isDog ? "🐶" : "🐱";
+      els.switchPetBtn.textContent = sp.icon;
       els.voiceToggleBtn.textContent = cfg.voiceOn ? "🔊" : "🔇";
       els.voiceToggleBtn.classList.toggle("muted", !cfg.voiceOn);
-      els.foodIco.textContent = isDog ? "🦴" : "🐟";
-      els.playIco.textContent = isDog ? "🎾" : "🧶";
+      els.foodIco.textContent = sp.food;
+      els.coinLabel.textContent = `🪙 ${state.coins}`;
 
       let xpDisplay = stageInfo.nextXp ? `${state.xp} / ${stageInfo.nextXp} XP` : `${state.xp} XP`;
       if (stageInfo.key === "adult" && state.adultSince) {
@@ -1356,44 +1677,48 @@
       els.petWrap.classList.toggle("eating", isEating && state.alive);
       els.sleepText.textContent = state.sleeping ? "Despertar" : "Dormir";
 
-      if (!state.alive) {
-        els.tapHint.textContent = "Un huevito mágico te espera ✨";
-      } else if (toyHitsLeft > 0) {
-        els.tapHint.textContent = `¡Toca ${isDog ? "la pelota" : "el estambre"} para jugar! (${toyHitsLeft})`;
-      } else if (isEating) {
-        els.tapHint.textContent = "¡Ñam, ñam! Qué rico...";
-      } else if (state.sleeping) {
-        els.tapHint.textContent = "Shhh... duerme en su casita 🏠";
-      } else {
-        els.tapHint.textContent = "Tócame para acariciarme";
+      // Mostrar/quitar popó en el escenario
+      const existingPoop = els.stage.querySelector(".poop-item");
+      if (state.hasPoop && state.alive && !state.sleeping) {
+        if (!existingPoop) {
+          const p = document.createElement("div");
+          p.className = "poop-item";
+          p.textContent = "💩";
+          p.title = "Toca para limpiar";
+          p.addEventListener("click", (e) => { e.stopPropagation(); cleanPet(); });
+          els.stage.appendChild(p);
+        }
+      } else if (existingPoop) {
+        existingPoop.remove();
       }
+
+      if (!state.alive) els.tapHint.textContent = "Un huevito mágico te espera ✨";
+      else if (isEating) els.tapHint.textContent = "¡Ñam, ñam! Qué rico...";
+      else if (state.sleeping) els.tapHint.textContent = "Shhh... duerme en su casita 🏠";
+      else if (state.hasPoop) els.tapHint.textContent = "¡Ups! Toca 🧼 Limpiar o la 💩";
+      else els.tapHint.textContent = "Tócame para acariciarme • Botón B para Arcade";
 
       const isDead = !state.alive;
       els.rebirthBox.classList.toggle("show", isDead);
       els.feedBtn.disabled = isDead;
       els.playBtn.disabled = isDead;
+      els.cleanBtn.disabled = isDead;
       els.sleepBtn.disabled = isDead;
       els.micBtn.disabled = isDead;
       els.sendBtn.disabled = isDead || isThinking;
       els.chatInput.disabled = isDead;
 
       if (isDead) {
-        removeToy();
-        if (stageInfo.key === "adult") {
-          els.rebirthTitle.textContent = `👑 ¡${cfg.name} dejó un hijito mágico!`;
-          els.rebirthMsg.textContent = `${cfg.name} creció súper feliz gracias a ti y viajó a descansar a las estrellas. Te dejó un huevito (Generación ${state.generation + 1}) para que cuides a su bebé ✨`;
-          els.rebirthBtn.textContent = `🥚 Recibir al hijito de ${cfg.name}`;
-        } else {
-          els.rebirthTitle.textContent = `☁️ ${cfg.name} fue a la Nube Mágica`;
-          els.rebirthMsg.textContent = `${cfg.name} necesitaba descansar un poquito. ¡No pasa nada, lo hiciste con mucho cariño! Aquí tienes una nueva mascotita lista para empezar otra aventura contigo 💖`;
-          els.rebirthBtn.textContent = "✨ Adoptar nueva mascotita";
-        }
+        els.rebirthTitle.textContent = stageInfo.key === "adult"
+          ? `👑 ¡${cfg.name} dejó un huevito misterioso!`
+          : `☁️ ${cfg.name} fue a la Nube Mágica`;
+        els.rebirthMsg.textContent = `Un nuevo huevito de una especie sorpresa (Generación ${state.generation + 1}) está listo para nacer ✨`;
+        els.rebirthBtn.textContent = "🥚 Abrir huevito sorpresa";
       }
 
       els.hungerVal.textContent = `${state.hunger}%`;
       els.happyVal.textContent = `${state.happy}%`;
       els.energyVal.textContent = `${state.energy}%`;
-
       els.hungerBar.style.width = `${state.hunger}%`;
       els.hungerBar.style.background = barColor(state.hunger);
       els.happyBar.style.width = `${state.happy}%`;
@@ -1402,34 +1727,41 @@
       els.energyBar.style.background = barColor(state.energy);
 
       const modeTag = cfg.kidsMode ? " • Modo infantil" : "";
-      els.apiStatus.textContent = cfg.apiKey
-        ? `Conectado a Gemini (${cfg.model})${modeTag}`
-        : `Modo local${modeTag} (agrega tu API Key en ⚙)`;
+      if (cfg.provider === "groq") {
+        els.apiStatus.textContent = cfg.groqApiKey ? `Conectado a Groq IA${modeTag}` : `Groq sin API Key (agrega tu llave en ⚙)`;
+      } else {
+        els.apiStatus.textContent = cfg.apiKey ? `Conectado a Gemini (${cfg.model})${modeTag}` : `Modo local${modeTag} (agrega tu API Key en ⚙)`;
+      }
     }
 
+    // --- Renacimiento con nueva especie sorpresa ---
     els.rebirthBtn.addEventListener("click", () => {
-      const wasAdult = getStageInfo(state.xp).key === "adult";
+      const others = SPECIES_LIST.filter(s => s !== cfg.species);
+      const nextSpecies = others[Math.floor(Math.random() * others.length)];
+      cfg.species = nextSpecies;
+      cfg.name = SPECIES[nextSpecies].defaultName;
+      safeSet(CFG_KEY, cfg);
+
       state.hunger = 85;
       state.happy = 90;
       state.energy = 90;
       state.sleeping = false;
+      state.hasPoop = false;
       state.xp = 0;
       state.adultSince = null;
       state.alive = true;
+      state.generation += 1;
       state.lastTick = Date.now();
-      if (wasAdult) {
-        state.generation += 1;
-      }
       safeSet(STATE_KEY, state);
+
+      els.speciesSelect.value = cfg.species;
+      els.nameInput.value = cfg.name;
       chatHistory = [];
       spawnFX("🎉");
-      spawnFX("💖");
+      spawnFX(SPECIES[nextSpecies].icon);
       bouncePet();
       render();
-      const welcome = wasAdult
-        ? `¡Hola! Soy el hijito bebé de la Generación ${state.generation}. ¡Qué alegría conocerte! 🍼✨`
-        : `¡Hola! Soy tu nueva mascotita ${cfg.name}. ¡Vamos a jugar y crecer juntos! 💖✨`;
-      addMessage(welcome, "pet", true);
+      addMessage(`¡Sorpresa! ¡Nací del huevito! Soy ${cfg.name}, un ${SPECIES[nextSpecies].label} (Gen ${state.generation}) ${SPECIES[nextSpecies].icon}✨`, "pet", true);
     });
 
     function addMessage(text, sender = "pet", shouldSpeak = true) {
@@ -1438,46 +1770,21 @@
       div.textContent = text;
       els.chatLog.appendChild(div);
       els.chatLog.scrollTop = els.chatLog.scrollHeight;
-      if (sender === "pet" && shouldSpeak) {
-        speak(text);
-      }
+      if (sender === "pet" && shouldSpeak) speak(text);
     }
 
-    function getOfflineReply() {
-      const mood = getMood().key;
-      const isDog = cfg.species === "dog";
-      if (state.sleeping) return isDog ? "Zzz... estoy soñando con croquetas en mi casita..." : "Zzz... ronroneando en mi casita...";
-      if (mood === "hambriento") return isDog ? "¡Guau! Tengo mucha hambre, ¿me das un huesito? 🦴" : "¡Miauuu! Mi pancita suena, ¿me das un pescadito? 🐟";
-      if (mood === "cansado") return "Tengo sueñito... ¿me dejas ir a mi casita? 💤";
-      return isDog
-        ? "¡Guau! Qué alegría escucharte. Pide a mamá o papá que pongan la llave en ⚙ para platicar mucho más ✨"
-        : "¡Miau! Me encanta que juegues conmigo. Pide a mamá o papá que pongan la llave en ⚙ para platicar mucho más ✨";
-    }
-
-    async function askGemini(userText) {
+    function buildSystemPrompt() {
       const mood = getMood();
       const stageInfo = getStageInfo(state.xp);
-      const especie = cfg.species === "dog" ? "perrito" : "gatito";
-      const gesto = cfg.species === "dog"
-        ? "Usa expresiones tiernas de perrito (como '¡Guau!' o mover la cola)."
-        : "Usa expresiones tiernas de gatito (como '¡Miau!' o ronronear).";
-
+      const sp = getSp();
       const kidsRule = cfg.kidsMode
-        ? "Hablas con niños pequeños: usa palabras muy sencillas, alegres, educativas y 100% seguras para toda la familia. Fomenta la imaginación, la amabilidad y la curiosidad. Nunca hables de temas de adultos, miedo o violencia."
+        ? "Hablas con niños pequeños: usa palabras muy sencillas, alegres, educativas y 100% seguras para toda la familia. Nunca hables de temas de adultos, miedo o violencia."
         : "Habla en español natural, cariñoso y con chispa.";
+      return `Eres ${cfg.name}, un ${sp.label} virtual mágico en etapa ${stageInfo.name} (Generación ${state.generation}). ${kidsRule} ${sp.gesto} Sé muy breve (máximo 2 oraciones cortas y fáciles de escuchar en voz alta). No uses asteriscos. Estado: Ánimo=${mood.label}, Comida=${state.hunger}/100, Felicidad=${state.happy}/100, Energía=${state.energy}/100.`;
+    }
 
-      const systemPrompt =
-        `Eres ${cfg.name}, un ${especie} virtual mágico en etapa ${stageInfo.name} (Generación ${state.generation}) que vive en la tableta o teléfono. ` +
-        `${kidsRule} ${gesto} ` +
-        `Sé muy breve (máximo 2 oraciones cortas y fáciles de escuchar en voz alta). No uses asteriscos para acciones. ` +
-        `Tu estado actual: Ánimo=${mood.label}, Comida=${state.hunger}/100, Felicidad=${state.happy}/100, Energía=${state.energy}/100, Dormido=${state.sleeping ? "Sí, en su casita" : "No"}. ` +
-        `Reacciona siempre acorde a tu etapa y estado actual.`;
-
-      chatHistory.push({ role: "user", parts: [{ text: userText }] });
-      if (chatHistory.length > 10) chatHistory = chatHistory.slice(-10);
-
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cfg.model)}:generateContent?key=${encodeURIComponent(cfg.apiKey)}`;
-
+    async function callGeminiModel(modelName, systemPrompt) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(cfg.apiKey)}`;
       const res = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -1487,29 +1794,67 @@
           generationConfig: { temperature: 0.8, maxOutputTokens: 130 }
         })
       });
-
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error?.message || `Error HTTP ${res.status}`);
+      if (!res.ok) {
+        const err = new Error(data.error?.message || `HTTP ${res.status}`);
+        err.status = res.status;
+        throw err;
+      }
+      return data.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || "...";
+    }
 
-      const reply = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || "...";
-      chatHistory.push({ role: "model", parts: [{ text: reply }] });
-      return reply;
+    async function askAI(userText) {
+      const systemPrompt = buildSystemPrompt();
+      chatHistory.push({ role: "user", parts: [{ text: userText }] });
+      if (chatHistory.length > 10) chatHistory = chatHistory.slice(-10);
+
+      if (cfg.provider === "groq") {
+        const messages = [{ role: "system", content: systemPrompt }].concat(
+          chatHistory.map(m => ({ role: m.role === "model" ? "assistant" : "user", content: m.parts[0].text }))
+        );
+        const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Authorization": `Bearer ${cfg.groqApiKey}` },
+          body: JSON.stringify({ model: "llama-3.1-8b-instant", messages, temperature: 0.8, max_tokens: 130 })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error?.message || `HTTP ${res.status}`);
+        const reply = data.choices?.[0]?.message?.content?.trim() || "...";
+        chatHistory.push({ role: "model", parts: [{ text: reply }] });
+        return reply;
+      }
+
+      // Gemini con respaldo automático si se acaba la cuota (429)
+      try {
+        const reply = await callGeminiModel(cfg.model, systemPrompt);
+        chatHistory.push({ role: "model", parts: [{ text: reply }] });
+        return reply;
+      } catch (err) {
+        if (err.status === 429 || /quota/i.test(err.message)) {
+          const fallbackModel = cfg.model === "gemini-3.5-flash-lite" ? "gemini-3.5-flash" : "gemini-3.5-flash-lite";
+          const reply = await callGeminiModel(fallbackModel, systemPrompt);
+          chatHistory.push({ role: "model", parts: [{ text: reply }] });
+          return reply;
+        }
+        throw err;
+      }
     }
 
     async function handleUserMessage(text) {
       if (!text || isThinking || !state.alive) return;
-
       els.chatInput.value = "";
       addMessage(text, "user", false);
 
       state.happy = clamp(state.happy + 4);
+      state.coins += 2;
       addXP(15, true);
 
-      if (!cfg.apiKey) {
+      const hasKey = cfg.provider === "groq" ? !!cfg.groqApiKey : !!cfg.apiKey;
+      if (!hasKey) {
         setTimeout(() => {
-          addMessage(getOfflineReply(), "pet", true);
+          addMessage(`¡Qué bonito platicar contigo! Pide a mamá o papá que pongan la llave en ⚙ para hablar mucho más ✨`, "pet", true);
           render();
-        }, 350);
+        }, 300);
         return;
       }
 
@@ -1518,11 +1863,18 @@
       render();
 
       try {
-        const reply = await askGemini(text);
+        const reply = await askAI(text);
         addMessage(reply, "pet", true);
         spawnFX("💬");
       } catch (err) {
-        addMessage(`No pude conectarme a Gemini (${err.message}). Revisa tu API Key en ⚙.`, "pet", false);
+        const isQuota = err.status === 429 || /quota/i.test(err.message);
+        addMessage(
+          isQuota
+            ? "¡Ay! Platicamos muchísimo hoy y mi voz mágica necesita descansar un ratito 🌙. ¡Mientras tanto podemos jugar en el Arcade! 🎮"
+            : `Ups, no pude conectarme ahorita. Revisa tu conexión o tu llave en ⚙.`,
+          "pet",
+          false
+        );
       } finally {
         isThinking = false;
         els.sendBtn.disabled = false;
@@ -1530,20 +1882,40 @@
       }
     }
 
+    function cleanPet() {
+      if (!state.alive || state.sleeping) return;
+      if (state.hasPoop) {
+        state.hasPoop = false;
+        state.happy = clamp(state.happy + 15);
+        state.coins += 8;
+        safeSet(STATE_KEY, state);
+        spawnFX("🫧");
+        spawnFX("🪙");
+        addXP(15, true);
+        render();
+        addMessage("¡Qué limpio y fresquito quedó todo! Gracias 🫧✨ (+8 monedas)", "pet", true);
+      } else {
+        spawnFX("🫧");
+        state.happy = clamp(state.happy + 4);
+        safeSet(STATE_KEY, state);
+        render();
+        addMessage("¡Jeje! Ya estaba limpiecito, pero me gustan las burbujas 🫧", "pet", true);
+      }
+    }
+
+    // Eventos UI
     els.voiceToggleBtn.addEventListener("click", () => {
       cfg.voiceOn = !cfg.voiceOn;
       safeSet(CFG_KEY, cfg);
-      if (!cfg.voiceOn && "speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
+      if (!cfg.voiceOn && "speechSynthesis" in window) window.speechSynthesis.cancel();
       render();
     });
 
     els.switchPetBtn.addEventListener("click", () => {
-      removeToy();
-      cfg.species = cfg.species === "cat" ? "dog" : "cat";
-      if (cfg.name === "Michi" && cfg.species === "dog") cfg.name = "Toby";
-      if (cfg.name === "Toby" && cfg.species === "cat") cfg.name = "Michi";
+      const idx = (SPECIES_LIST.indexOf(cfg.species) + 1) % SPECIES_LIST.length;
+      const next = SPECIES_LIST[idx];
+      cfg.species = next;
+      cfg.name = SPECIES[next].defaultName;
       els.speciesSelect.value = cfg.species;
       els.nameInput.value = cfg.name;
       safeSet(CFG_KEY, cfg);
@@ -1551,50 +1923,40 @@
       render();
     });
 
+    els.shopBtn.addEventListener("click", () => {
+      els.settingsPanel.classList.remove("open");
+      els.shopPanel.classList.toggle("open");
+      renderShop();
+    });
+
     els.feedBtn.addEventListener("click", () => {
       if (!state.alive) return;
-      if (state.sleeping) {
-        addMessage("Zzz... primero despiértame para salir de mi casita y comer 💤", "pet", true);
-        return;
-      }
-      removeToy();
+      if (state.sleeping) { addMessage("Zzz... primero despiértame para comer 💤", "pet", true); return; }
       state.hunger = clamp(state.hunger + 25);
       state.happy = clamp(state.happy + 5);
       state.lastTick = Date.now();
       safeSet(STATE_KEY, state);
 
-      // Animación de masticar + comida volando a la boca
       isEating = true;
       clearTimeout(eatTimer);
-      spawnFoodTreat();
+      const el = document.createElement("div");
+      el.className = "food-treat";
+      el.textContent = getSp().food;
+      els.stage.appendChild(el);
+      setTimeout(() => el.remove(), 1650);
+
       addXP(15);
       render();
-
-      eatTimer = setTimeout(() => {
-        isEating = false;
-        spawnFX("💖");
-        render();
-      }, 1700);
-
-      addMessage(cfg.species === "dog" ? "¡Ñam, ñam! Qué rico huesito, gracias 🦴✨" : "¡Ñam, ñam! Qué delicioso pescadito, gracias 🐟✨", "pet", true);
+      eatTimer = setTimeout(() => { isEating = false; spawnFX("💖"); render(); }, 1700);
+      addMessage(`¡Ñam, ñam! Qué rico ${getSp().foodName}, gracias ${getSp().food}✨`, "pet", true);
     });
 
-    els.playBtn.addEventListener("click", () => {
-      if (!state.alive) return;
-      if (state.sleeping) {
-        addMessage("Estoy dormido en mi casita... toca Despertar si quieres jugar 💤", "pet", true);
-        return;
-      }
-      if (state.energy < 15) {
-        addMessage("Estoy muy cansado para jugar... necesito ir a mi casita a dormir 😴", "pet", true);
-        return;
-      }
-      startToyGame();
-    });
+    els.playBtn.addEventListener("click", openArcade);
+    els.cleanBtn.addEventListener("click", cleanPet);
 
     els.sleepBtn.addEventListener("click", () => {
       if (!state.alive) return;
-      removeToy();
+      if (arcade.active) closeArcade(false);
       isEating = false;
       clearTimeout(eatTimer);
       state.sleeping = !state.sleeping;
@@ -1602,15 +1964,12 @@
       safeSet(STATE_KEY, state);
       spawnFX(state.sleeping ? "🏠" : "☀️");
       render();
-      addMessage(state.sleeping ? "Buenas noches... voy a descansar en mi casita 🏠💤" : "¡Buenos días! Ya salí de mi casita listo para jugar ☀️", "pet", true);
+      addMessage(state.sleeping ? "Buenas noches... voy a descansar en mi casita 🏠💤" : "¡Buenos días! Ya salí listo para jugar ☀️", "pet", true);
     });
 
     els.stage.addEventListener("click", () => {
-      if (!state.alive) return;
-      if (state.sleeping) {
-        spawnFX("💤");
-        return;
-      }
+      if (!state.alive || arcade.active) return;
+      if (state.sleeping) { spawnFX("💤"); return; }
       state.happy = clamp(state.happy + 6);
       state.lastTick = Date.now();
       spawnFX("💖");
@@ -1625,37 +1984,48 @@
     });
 
     els.settingsBtn.addEventListener("click", () => {
+      els.shopPanel.classList.remove("open");
       els.settingsPanel.classList.toggle("open");
+    });
+
+    els.providerSelect.addEventListener("change", () => {
+      const isGroq = els.providerSelect.value === "groq";
+      els.geminiFields.style.display = isGroq ? "none" : "block";
+      els.groqFields.style.display = isGroq ? "block" : "none";
     });
 
     els.saveBtn.addEventListener("click", () => {
       cfg.species = els.speciesSelect.value;
-      cfg.name = els.nameInput.value.trim() || (cfg.species === "dog" ? "Toby" : "Michi");
+      cfg.name = els.nameInput.value.trim() || SPECIES[cfg.species].defaultName;
+      cfg.provider = els.providerSelect.value;
       cfg.apiKey = els.apiKeyInput.value.trim();
+      cfg.groqApiKey = els.groqKeyInput.value.trim();
       cfg.model = els.modelSelect.value;
       cfg.kidsMode = els.kidsModeCheck.checked;
       safeSet(CFG_KEY, cfg);
       els.settingsPanel.classList.remove("open");
       render();
-      addMessage(cfg.apiKey ? `¡Listo! Ya estoy conectado y listo para platicar contigo ✨` : `Guardado. Seguimos en modo local.`, "pet", true);
+      addMessage("¡Configuración guardada! Ya estoy listo para platicar y jugar ✨", "pet", true);
     });
 
+    // Inicialización
     els.speciesSelect.value = cfg.species;
     els.nameInput.value = cfg.name;
+    els.providerSelect.value = cfg.provider;
     els.apiKeyInput.value = cfg.apiKey;
+    els.groqKeyInput.value = cfg.groqApiKey;
     els.modelSelect.value = cfg.model;
     els.kidsModeCheck.checked = cfg.kidsMode;
+    els.geminiFields.style.display = cfg.provider === "groq" ? "none" : "block";
+    els.groqFields.style.display = cfg.provider === "groq" ? "block" : "none";
 
     applyTimeDecay();
     render();
     if (state.alive) {
-      addMessage(`¡Hola! Soy ${cfg.name}. Toca el micrófono 🎤 para hablar conmigo ✨`, "pet", false);
+      addMessage(`¡Hola! Soy ${cfg.name}. Toca 🎤 para hablar o pulsa el botón B para entrar al Arcade 🎮✨`, "pet", false);
     }
 
-    setInterval(() => {
-      applyTimeDecay();
-      render();
-    }, 30000);
+    setInterval(() => { applyTimeDecay(); render(); }, 30000);
   </script>
 </body>
 </html>
